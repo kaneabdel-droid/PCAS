@@ -51,6 +51,7 @@ import { MENUS, type MenuItem } from '@/lib/menus'
 import { permissionMenu, type Matrice } from '@/lib/permissions'
 import type { RoleBase } from '@/lib/roles'
 import { FILIERES, type FiliereCode, type FiliereFiltre } from '@/lib/filieres'
+import { warmAppOfflineCache } from '@/lib/warmer'
 
 // Icônes par href : tenues à part du registre lib/menus.ts, qui reste sans dépendance d'affichage.
 const ICONES: Record<string, typeof LayoutDashboard> = {
@@ -130,6 +131,27 @@ export function AppShell({
 }) {
   const [ouvert, setOuvert] = useState(false)
   const pathname = usePathname()
+
+  useEffect(() => {
+    document.cookie = 'demba_offline_active=1; path=/; max-age=2592000; SameSite=Lax'
+    if (typeof navigator !== 'undefined' && navigator.serviceWorker?.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: 'SET_OFFLINE_SESSION', active: true })
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.onLine) {
+      const routesToWarm = [
+        '/',
+        '/marche',
+        '/commandes',
+        '/stocks',
+        '/livraisons',
+        '/besoins',
+        '/factures',
+        '/bons-paiement',
+      ]
+      warmAppOfflineCache(routesToWarm, 'demba-offline-pcas-v4')
+    }
+  }, [])
 
   // Tiroir mobile : fermeture par la touche Échap.
   useEffect(() => {
