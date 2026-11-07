@@ -1,3 +1,4 @@
+import { GuideAntiScreenshotShield } from "@/components/GuideAntiScreenshotShield";
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Logo } from '@/components/Logo'
@@ -78,6 +79,7 @@ const SECTIONS: Section[] = [
 export default function GuidePage() {
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">
+      <GuideAntiScreenshotShield />
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <Logo className="text-foreground" />
         <Link href="/login" className="text-sm font-medium text-primary hover:underline">

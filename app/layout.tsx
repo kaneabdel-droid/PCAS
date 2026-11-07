@@ -1,3 +1,4 @@
+import { ClientSecurityShield } from "@/components/ClientSecurityShield";
 import type { Metadata, Viewport } from 'next'
 import { Inter, Outfit } from 'next/font/google'
 import './globals.css'
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME_INITIAL }} />
       </head>
       <body className="flex min-h-full flex-col">
+        <ClientSecurityShield />
         {children}
         <EnregistrementServiceWorker />
       </body>
