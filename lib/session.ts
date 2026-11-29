@@ -40,7 +40,7 @@ export const getContexte = cache(async (): Promise<Contexte> => {
   const sub = jeton?.claims?.sub
   if (!sub) redirect('/login')
 
-  const [{ data }, { data: parametres }, cookieStore] = await Promise.all([
+  const [userRes, { data: parametres }, cookieStore] = await Promise.all([
     supabase
       .from('utilisateurs')
       .select(
@@ -57,6 +57,30 @@ export const getContexte = cache(async (): Promise<Contexte> => {
     })(),
     cookies(),
   ])
+
+  let data = userRes.data
+  // Fallback si la migration 22_entreprises_filieres.sql (colonne entreprises.filieres)
+  // ou 21_organisation_filieres.sql (colonne utilisateurs.filiere) n'est pas encore appliquée en base.
+  if (!data && userRes.error && /filiere|column/i.test(userRes.error.message || '')) {
+    const fallback1 = await supabase
+      .from('utilisateurs')
+      .select(
+        'nom_complet, role_base, actif, entreprise_id, filiere, entreprises(denomination, type, statut), profils(libelle, role_base, matrice_permissions, actif)'
+      )
+      .eq('id', sub)
+      .maybeSingle<LigneUtilisateur>()
+    data = fallback1.data
+    if (!data && fallback1.error && /filiere|column/i.test(fallback1.error.message || '')) {
+      const fallback2 = await supabase
+        .from('utilisateurs')
+        .select(
+          'nom_complet, role_base, actif, entreprise_id, entreprises(denomination, type, statut), profils(libelle, role_base, matrice_permissions, actif)'
+        )
+        .eq('id', sub)
+        .maybeSingle<LigneUtilisateur>()
+      data = fallback2.data
+    }
+  }
 
   // Compte sans ligne utilisateur, désactivé, ou entreprise suspendue : aucun accès (la base refuse déjà tout via mon_role()).
   // Déconnexion forcée avant le retour à l'écran de connexion (voir app/auth/deconnexion/route.ts).
