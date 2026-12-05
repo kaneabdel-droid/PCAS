@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import type { User } from '@supabase/supabase-js'
 import { withRetry } from '@/utils/supabase/retry'
+import { ADMIN_SESSION_COOKIE_NAME, verifyAdminSessionToken } from '@/lib/admin/session'
 
 // Identité admin partagée entre produits DembaSolution (SSO) : session posée par la connexion admin centralisée de SIGGIE
 // (www.dembasolution.com/admin/login) dans le projet Supabase de SIGGIE, cookie à domaine .dembasolution.com lisible par
@@ -26,11 +27,27 @@ export function estEmailAdminPartage(email: string | null | undefined): boolean 
 
 /** Utilisateur de la session admin partagée, ou null (pas de session, configuration absente, échec réseau). */
 export async function getAdminPartage(): Promise<User | null> {
+  const cookieStore = await cookies()
+  try {
+    const verified = await verifyAdminSessionToken(cookieStore.get(ADMIN_SESSION_COOKIE_NAME)?.value)
+    if (verified) {
+      return {
+        id: `superadmin:${verified.email}`,
+        email: verified.email,
+        aud: 'authenticated',
+        app_metadata: {},
+        user_metadata: {},
+        created_at: new Date(verified.iat * 1000).toISOString(),
+      } as User
+    }
+  } catch {
+    // Repli vers Supabase SSO
+  }
+
   const url = process.env.ADMIN_IDENTITY_SUPABASE_URL
   const cle = process.env.ADMIN_IDENTITY_SUPABASE_ANON_KEY
   if (!url || !cle) return null
 
-  const cookieStore = await cookies()
   const supabase = createServerClient(url, cle, {
     cookieOptions: ADMIN_COOKIE_OPTIONS,
     cookies: {
