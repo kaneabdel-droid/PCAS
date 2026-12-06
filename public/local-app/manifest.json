@@ -1,0 +1,18 @@
+{
+  "name": "PCAS Local — Commercialisation Agricole du Sénégal",
+  "short_name": "PCAS Local",
+  "description": "Version installable autonome de PCAS (licence illimitée gratuite) — Stocks, Offres, Marché, Commandes supervisées, Bons bancaires, Livraisons & Factures.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#090f0c",
+  "theme_color": "#14532d",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

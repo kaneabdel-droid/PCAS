@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Building2, ClipboardCheck, FileText, Info, Landmark, QrCode, ShoppingBasket, Warehouse } from 'lucide-react'
+import { ArrowRight, Building2, ClipboardCheck, FileText, Info, Landmark, QrCode, ShoppingBasket, Warehouse, Download, HardDrive, KeyRound } from 'lucide-react'
 import { Logo } from '@/components/Logo'
 import { COMPTES_DEMO, demoActive, type CompteDemo } from '@/lib/demo'
 import type { RoleBase } from '@/lib/roles'
@@ -161,6 +161,59 @@ export default async function DecouvrirPcasPage({ searchParams }: { searchParams
             </div>
           </section>
         )}
+
+        {/* PCAS Local — Version installable gratuite & illimitée */}
+        <section id="pcas-local" className="mt-14 rounded-2xl border border-primary/30 bg-surface p-6 sm:p-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                <HardDrive className="h-3.5 w-3.5" aria-hidden />
+                PCAS Local — Licence illimitée 100 % gratuite (0 FCFA)
+              </span>
+              <h2 className="font-heading text-2xl font-bold text-foreground">
+                Installez PCAS sur tous vos appareils (sans Internet requis)
+              </h2>
+              <p className="text-sm text-foreground-muted leading-relaxed">
+                Installation automatique sans décompression (Windows, macOS, Mobile Android &amp; iOS). Essai immédiat de 7 jours puis activation définitive gratuite via votre clé ECDSA illimitée fournie sans frais par Demba Solution.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2.5 shrink-0">
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href="/downloads/PCAS-Local-Setup.exe"
+                  download="PCAS-Local-Setup.exe"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-primary-hover transition"
+                >
+                  <Download className="h-4 w-4" aria-hidden />
+                  Windows (.exe — 1 clic)
+                </a>
+                <a
+                  href="/downloads/PCAS-Local-Installer-Mac.command"
+                  download="PCAS-Local-Installer-Mac.command"
+                  className="inline-flex items-center gap-2 rounded-lg border-2 border-primary bg-background px-4 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-white transition"
+                >
+                  <Download className="h-4 w-4" aria-hidden />
+                  macOS (1 clic)
+                </a>
+                <a
+                  href="/local-app/index.html"
+                  className="inline-flex items-center gap-2 rounded-lg border border-surface-border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-primary transition"
+                >
+                  Mobile Android / iOS
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 text-xs">
+                <Link href="/demande-acces" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+                  <KeyRound className="h-3.5 w-3.5" aria-hidden /> Demander ma clé illimitée gratuite
+                </Link>
+                <span className="text-foreground-muted">·</span>
+                <a href="/downloads/pcas-local-v1.0.0.zip" download="pcas-local-v1.0.0.zip" className="text-foreground-muted hover:text-primary">
+                  Linux (.zip)
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <p className="mt-12 text-center text-sm text-foreground-muted">
           <Link href="/guide" className="font-medium text-primary hover:underline">

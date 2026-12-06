@@ -74,6 +74,7 @@ const ICONES: Record<string, typeof LayoutDashboard> = {
   '/etats': Printer,
   '/entreprise': Building2,
   '/admin/entreprises': Building2,
+  '/admin/licences': ShieldCheck,
   '/admin/import': UploadCloud,
   '/admin/utilisateurs': Users,
   '/admin/profils': ShieldCheck,
