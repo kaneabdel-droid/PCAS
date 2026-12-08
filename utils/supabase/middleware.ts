@@ -6,7 +6,7 @@ import { fetchAvecDelai } from '@/utils/supabase/fetch'
 // vérification publique des documents par QR code (/v/…), routes serveur-à-serveur (tâches planifiées, protégées par leur secret),
 // présentation du produit et connexion en un clic aux comptes de démonstration (/decouvrir-pcas, /demo),
 // surveillance (/api/sante), tunnel Sentry des erreurs du navigateur (/monitoring), fichiers pour les moteurs de recherche.
-const PUBLIC_PREFIXES = ['/login', '/mot-de-passe-oublie', '/demande-acces', '/verifier', '/hors-ligne', '/guide', '/auth', '/v/', '/api/cron', '/api/sante', '/api/admin', '/downloads', '/local-app', '/monitoring', '/demo', '/decouvrir-pcas', '/robots.txt', '/sitemap.xml']
+const PUBLIC_PREFIXES = ['/login', '/mot-de-passe-oublie', '/demande-acces', '/verifier', '/hors-ligne', '/guide', '/auth', '/v/', '/api/cron', '/api/sante', '/api/admin', '/api/local-bridge', '/downloads', '/local-app', '/monitoring', '/demo', '/decouvrir-pcas', '/robots.txt', '/sitemap.xml']
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
