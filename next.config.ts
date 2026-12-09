@@ -17,7 +17,10 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join('; ')
 
+const isDembaLocalMode = process.env.DEMBA_LOCAL_MODE === '1';
+
 const nextConfig: NextConfig = {
+  ...(isDembaLocalMode ? { output: 'standalone' as const } : {}),
   experimental: {
     // Logos, photos de produits et pièces jointes des litiges
     serverActions: { bodySizeLimit: '5mb' },
@@ -28,6 +31,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' }],
   },
   async headers() {
+    if (isDembaLocalMode) return [];
     return [
       {
         source: '/:path*',

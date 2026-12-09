@@ -9,6 +9,10 @@ import { fetchAvecDelai } from '@/utils/supabase/fetch'
 const PUBLIC_PREFIXES = ['/login', '/mot-de-passe-oublie', '/demande-acces', '/verifier', '/hors-ligne', '/guide', '/auth', '/v/', '/api/cron', '/api/sante', '/api/admin', '/api/local-bridge', '/downloads', '/local-app', '/monitoring', '/demo', '/decouvrir-pcas', '/robots.txt', '/sitemap.xml']
 
 export async function updateSession(request: NextRequest) {
+  if (process.env.DEMBA_LOCAL_MODE === '1') {
+    if (request.nextUrl.pathname === '/login' || request.nextUrl.pathname === '/connexion') { const url = request.nextUrl.clone(); url.pathname = '/'; return NextResponse.redirect(url) }
+    return NextResponse.next({ request })
+  }
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(

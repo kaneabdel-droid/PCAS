@@ -5,7 +5,7 @@ import { createClient as createServerSupabase } from '@/utils/supabase/server'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const ALL_TENANT_TABLES: string[] = ["produits","transformations","sites_production","stocks","offres","declarations_production","besoins_achat","commandes","bons_livraison","bons_reception","factures","echeances"]
+const ALL_TENANT_TABLES: string[] = ["entreprises","utilisateurs","produits","transformations","sites_production","stocks","offres","declarations_production","besoins_achat","commandes","bons_livraison","bons_reception","factures","echeances"]
 
 const STORE_MAPPINGS: { localStore: string; table: string; fields: Record<string, string> }[] = [
   {
@@ -172,6 +172,7 @@ async function exportTenantData(sb: any, user: any) {
     app: 'pcas',
     organizationName: orgName,
     userEmail: user.email || '',
+    userId: user.id || null,
     tenantId,
     stores,
     counts,
