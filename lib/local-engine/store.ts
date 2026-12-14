@@ -52,6 +52,9 @@ function createInitialDb(): LocalDatabase {
         {
           id: DEFAULT_GIE_ID,
           nom: 'PCAS (Mode Local)',
+          denomination: 'PCAS (Mode Local)',
+          type: 'producteur',
+          statut: 'actif',
           abonnement_statut: 'actif',
           subscription_tier: 'premium',
           devise: 'XOF',
@@ -66,6 +69,8 @@ function createInitialDb(): LocalDatabase {
           id: DEFAULT_USER_ID,
           entreprise_id: DEFAULT_GIE_ID,
           role: 'admin',
+          role_base: 'administrateur',
+          actif: true,
           identifiant: 'admin',
           nom_complet: 'Administrateur Local',
           email: 'local@pcas.app',

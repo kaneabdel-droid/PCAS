@@ -416,6 +416,14 @@ export class LocalQueryBuilder {
     return this
   }
 
+  returns() {
+    return this
+  }
+
+  overrideTypes() {
+    return this
+  }
+
   private execute(): { data: any; error: any; count?: number | null } {
     try {
       const db = readLocalDb()
